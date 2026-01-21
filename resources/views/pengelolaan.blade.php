@@ -72,6 +72,16 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <a href="/aktivitas">
+                        <i class="bi bi-clock card-icon"></i>
+                    </a>
+                    <h5 class="card-title">Aktivitas Pengguna</h5>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

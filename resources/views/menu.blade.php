@@ -120,8 +120,6 @@
         pesanan.push({ nama, harga });
         totalHarga += harga;
 
-        // Tampilkan nama dan harga pesanan
-        alert(`Anda telah memesan: ${nama} - Rp. ${harga.toLocaleString('id-ID')}`);
 
         // Perbarui field daftar pesanan
         updateDaftarPesanan();

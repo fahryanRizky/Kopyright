@@ -2,28 +2,33 @@
 
 use App\Models\Auth;
 use App\Models\Menu;
+use App\Models\Pesanan;
 use App\Models\Kategori;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\RemoveXPoweredBy;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KategoriController;
-use App\Models\Pesanan;
-use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('home');
 })->middleware('auth');
+
+
 
 // login
 Route::get('/login', [AuthController::class, 'login'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'autentic'])->middleware('guest');
 
 // halaman
-Route::get('/pengelolaan', [KategoriController::class, 'index'])->name('pengelolaan');
+Route::get('/pengelolaan', [KategoriController::class, 'index'])->name('pengelolaan')->middleware ('auth');
 Route::get('/menu', [MenuController::class, 'index'])->middleware('auth');
 Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index')->middleware('auth');
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index')->middleware('auth');
+Route::get('/aktivitas', [AuthController::class, 'aktivitas']);
 
 // tambah
 Route::get('/tambahkat', [KategoriController::class, 'create'])->middleware('auth');
@@ -60,4 +65,3 @@ Route::get('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
 // export
 Route::get('/export-pdf', [LaporanController::class, 'exportPdf'])->middleware('auth');
-Route::get('/export-excel', [LaporanController::class, 'exportExcel'])->middleware('auth');

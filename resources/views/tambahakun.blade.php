@@ -45,9 +45,6 @@
         background-color: #8E8B82;
         border-color: #5a5a5a;
     }
-    .custom-label {
-        font-size: 0.9rem;
-    }
     .text-danger {
         margin-top: 0.25rem;
         font-size: 0.875rem;
@@ -86,7 +83,7 @@
             @enderror
         </div>
         <div class="mb-3">
-            <label for="role_id" class="form-label custom-label">Kategori Akun</label>
+            <label for="role_id" class="form-label">Kategori Akun</label>
             <select name="role_id" class="form-control" id="role" required>
                 <option value="">Pilih Kategori</option>
                 @foreach ($role as $roles)
@@ -106,6 +103,7 @@
                     <th>No</th>
                     <th>Username</th>
                     <th>Roles</th>
+                    <th>password</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -121,6 +119,7 @@
                             @endif
                         @endforeach
                     </td>
+                    <td>{{$item->validasiPassword}}</td>
                     <td>
                         <form action="{{ url('akun/'.$item->id) }}" method="POST" style="display:inline;">
                             @csrf

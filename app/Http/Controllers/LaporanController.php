@@ -13,7 +13,7 @@ class LaporanController extends Controller
     public function index()
     {
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
         $laporan = Laporan::all();
         return view('/laporan', ['lapor' => $laporan]);
@@ -43,16 +43,12 @@ class LaporanController extends Controller
     public function exportPdf() {
 
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         $data = Laporan::all();
         $pdf = Pdf::loadView('pdf.export-laporan', ['export' => $data]);
         return $pdf->download('export-laporan-' . Carbon::now()->timestamp . '.pdf');
     }
-
-    public function exportExcel(){
-        
-    }
-
 }
+

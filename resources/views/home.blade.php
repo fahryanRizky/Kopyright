@@ -6,7 +6,7 @@
 
 <style>
     .baner {
-        background-image: url('storage/foto/b.jpg'); 
+        background-image: url('foto/b.jpg'); 
         background-size: cover; 
         background-position: center; 
         height: 60vh; 
@@ -27,7 +27,7 @@
     }
 
     .kategori-makanan {
-        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('storage/foto/makanan.jpg');
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('foto/makanan.jpg');
         background-size: contain;
         background-position: center;
         height: 200px;
@@ -35,7 +35,7 @@
     }
 
     .kategori-minuman {
-        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('storage/foto/minuman.jpg');
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('foto/minuman.jpg');
         background-size: contain;
         background-position: center;
         height: 200px;
@@ -43,7 +43,7 @@
     }
 
     .kategori-sarapan {
-        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('storage/foto/sarapan.jpg');
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('foto/sarapan.jpg');
         background-size: contain;
         background-position: center;
         height: 200px;

@@ -19,7 +19,7 @@ class MenuController extends Controller
     {
 
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         $menuk = Kategori::select('id', 'nama')->get();
@@ -46,7 +46,7 @@ class MenuController extends Controller
     {
 
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         $menup = Menu::findOrFail($id);
@@ -58,7 +58,7 @@ class MenuController extends Controller
 {
 
     if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-        return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+        return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
     }
 
     $kated = Menu::findOrFail($id);

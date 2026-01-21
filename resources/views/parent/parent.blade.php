@@ -101,7 +101,7 @@
 
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <img src="storage/foto/kopyright.jpg" alt="Logo">
+            <img src="foto/kopy.jpg" alt="Logo">
         </div>
         <ul class="sidebar-menu">
             <li><a href="/" class="{{ Request::is('/') ? 'active' : '' }}"><i class="fas fa-home"></i> <span>Home</span></a></li>
@@ -116,7 +116,7 @@
             <li>
                 @if(Auth::check() && Auth::user()->peran->name === 'kasir')
     <a href="/pesanan" class="{{ Request::is('pesanan') ? 'active' : '' }}">
-        <i class="fas fa-shopping-cart"></i> 
+        <i class="fas fa-shopping-cart"></i>
         <span>Pesanan</span>
         <span class="badge bg-danger" id="pesananBadge" style="display: none;">0</span>
     </a>

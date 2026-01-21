@@ -68,7 +68,7 @@
 <body>
     <div class="login-container">
         <div class="logo-container">
-            <img src="storage/foto/kopyright.jpg" alt="Cafe Logo" class="cafe-logo">
+            <img src="foto/kopy.jpg" alt="Cafe Logo" class="cafe-logo">
         </div>
 
         <div class="login-container">

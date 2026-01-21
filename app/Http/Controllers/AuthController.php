@@ -25,7 +25,6 @@ class AuthController extends Controller
         // Cek kredensial dan login
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
             return redirect()->intended('/');
         }
 
@@ -35,16 +34,23 @@ class AuthController extends Controller
         ])->withInput();
     }
 
-
     public function logout(Request $request)
-    {
-        Auth::logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect('/login');
+{
+    if (Auth::check()) {
+        $user = Auth::user();
+        $user->last_seen = now(); // Simpan waktu terakhir terlihat
+        $user->last_activity = null; // Reset aktivitas saat logout
+        $user->save();
     }
+
+    Auth::logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/login')->with('success', 'Logout berhasil.');
+}
+
 
     public function create()
     {
@@ -53,18 +59,11 @@ class AuthController extends Controller
         return view('tambahakun', ['tamakun' => $akun, 'role' => $role]);
     }
 
-    public function ambil()
-    {
-        $role = Roles::select('id', 'name')->get();
-        $akun = User::all();
-        return view('tambahakun', ['tamakun' => $akun]);
-    }
-
     public function store(Request $request)
     {
         // Validasi request
         $request->validate([
-            'username' => 'required|string|max:255|unique:users,username', // Validasi unik
+            'username' => 'required|string|max:255|unique:user,username', // Validasi unik
             'password' => 'required|string|min:2',
             'validasiPassword' => 'required|string|min:2|same:password',
             'role_id' => 'required|integer',
@@ -73,13 +72,12 @@ class AuthController extends Controller
         // Buat pengguna
         User::create([
             'username' => $request->input('username'),
-            'password' => bcrypt($request->input('password')), // Enkripsi password
+            'password' => $request->input('password'), // Enkripsi password
+            'validasiPassword' => $request-> input('validasiPassword'),
             'role_id' => $request->input('role_id'),
         ]);
-    
         return redirect('/tambahakun')->with('success', 'Akun berhasil dibuat.');
     }
-    
 
     public function delete(Request $request, $id)
     {
@@ -87,6 +85,22 @@ class AuthController extends Controller
         $kathap->delete();
         session()->flash('success', 'Akun berhasil dihapus');
         return redirect('/tambahakun');
+    }
+
+    public function aktivitas()
+    {
+        // Pastikan pengguna sudah login
+        if (Auth::check()) {
+            // Perbarui kolom last_activity
+            $user = Auth::user();
+            $user->last_activity = now();
+            $user->save();
+        }
+    
+        // Data yang akan dikirim ke view
+        $aktiv = User::all();
+    
+        return view('aktivitas', ['aktiv' => $aktiv]);
     }
 
 }

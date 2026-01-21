@@ -9,9 +9,6 @@
             <h1 class="mb-4">Laporan Penjualan Mingguan</h1>
         </div>
         <div class="col-md-6 text-md-end">
-            <button class="btn btn-success me-2" onclick="exportToExcel()">
-                <i class="fas fa-file-excel me-2"></i>Export ke Excel
-            </button>
             <a href="/export-pdf" class="btn btn-danger">
                 <i class="fas fa-file-pdf me-2"></i>Export ke PDF
             </a>

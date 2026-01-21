@@ -12,7 +12,7 @@ class KategoriController extends Controller
 
     public function index(){
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
         $kat = Kategori::all();
         return view('/pengelolaan',['kategori'=> $kat]);
@@ -21,7 +21,7 @@ class KategoriController extends Controller
     public function create(){
 
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         $kate = Kategori::all();
@@ -38,7 +38,7 @@ class KategoriController extends Controller
     {
 
         if (!Auth::check() || Auth::user()->peran->name !== 'kasir') {
-            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+            return redirect(404)->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         $katup = Kategori::findOrFail($id);
@@ -60,5 +60,5 @@ class KategoriController extends Controller
         session()->flash('success', 'Kategori berhasil dihapus');
         return redirect('/tambahkat');
     }
-
+    
 }
